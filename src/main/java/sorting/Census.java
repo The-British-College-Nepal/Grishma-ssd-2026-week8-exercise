@@ -55,12 +55,13 @@ public class Census {
 
     // Sorts people by age in ascending order
     public void sortOnAge() {
-        people.sort(Comparator.comparingInt(Person::getAge));
+        Collections.sort(people, Comparator.comparingInt(Person::getAge));
     }
 
-    // Sorts people by height in ascending order
+    // Sorts people by height in ascending order using lambda
     public void sortOnHeight() {
-        people.sort(Comparator.comparingInt(Person::getHeight));
+        people.sort((p1, p2) ->
+                Integer.compare(p1.getHeight(), p2.getHeight()));
     }
 
     // Sorts females before males
